@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CC0-1.0
 #
-# SPDX-FileContributor: Antonio Niño Díaz, 2023
+# SPDX-FileContributor: Antonio Niño Díaz, 2023-2026
 
 BLOCKSDS	?= /opt/blocksds/core
 BLOCKSDSEXT	?= /opt/blocksds/external
@@ -82,18 +82,20 @@ INCLUDEFLAGS	:= $(foreach path,$(INCLUDEDIRS),-I$(path)) \
 
 LIBDIRSFLAGS	:= $(foreach path,$(LIBDIRS),-L$(path)/lib)
 
-ASFLAGS		+= -x assembler-with-cpp $(DEFINES) $(ARCH) \
+ASFLAGS		:= -x assembler-with-cpp $(DEFINES) $(ARCH) \
 		    $(INCLUDEFLAGS) \
-		    -integrated-as -nostdlib -ffreestanding -fno-builtin
+		    -integrated-as -nostdlib -ffreestanding -fno-builtin \
+		    $(ASFLAGS)
 
-CFLAGS		+= -std=gnu11 $(WARNFLAGS) $(DEFINES) $(ARCH) \
-		    $(INCLUDEFLAGS) -O2 \
-		    -integrated-as -nostdlib -ffreestanding -fno-builtin
-
-CXXFLAGS	+= -std=gnu++14 $(WARNFLAGS) $(DEFINES) $(ARCH) \
+CFLAGS		:= -std=gnu11 $(WARNFLAGS) $(DEFINES) $(ARCH) \
 		    $(INCLUDEFLAGS) -O2 \
 		    -integrated-as -nostdlib -ffreestanding -fno-builtin \
-		    -fno-rtti -fno-exceptions
+		    $(CFLAGS)
+
+CXXFLAGS	:= -std=gnu++14 $(WARNFLAGS) $(DEFINES) $(ARCH) \
+		    $(INCLUDEFLAGS) -O2 \
+		    -integrated-as -nostdlib -ffreestanding -fno-builtin \
+		    -fno-rtti -fno-exceptions $(CXXFLAGS)
 
 # Intermediate build files
 # ------------------------
